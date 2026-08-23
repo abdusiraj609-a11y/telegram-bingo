@@ -1,51 +1,33 @@
+telegram-bingo
 index.html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beherawi Bingo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#18030b;color:#fff;font-family:Arial,sans-serif}
-.app{max-width:500px;margin:auto;padding:12px}.top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:7px;margin-bottom:12px}
-.box,.draw,.board,.card{background:#250711;border:1px solid #6d2639;border-radius:14px}
-.box{padding:10px;text-align:center}.title{font-size:11px;color:#f1c56b;font-weight:bold}.value{margin-top:5px;font-size:18px;font-weight:bold}
-.draw{text-align:center;padding:14px;margin-bottom:12px}.draw-number{font-size:48px;color:#ffd76b;font-weight:bold}.draw-label{color:#f0aebd}
-.called{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}.called span{background:#451323;border:1px solid #7e3048;padding:6px 9px;border-radius:8px;font-weight:bold}
-.board{padding:10px}.headers,.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.headers div{text-align:center;padding:8px 2px;font-weight:bold;border-radius:7px;background:#8c4312}
-.headers div:nth-child(2){background:#9c1830}.headers div:nth-child(3){background:#a52230}.headers div:nth-child(4){background:#14775e}.headers div:nth-child(5){background:#ad5a10}
-.number{height:48px;display:flex;justify-content:center;align-items:center;background:#35111b;border:1px solid #54202e;border-radius:7px;font-weight:bold}
-.number.called{background:#c82043;border-color:#ff496c;box-shadow:0 0 8px #c82043}
-.controls{display:flex;gap:8px;margin-top:12px}button{flex:1;padding:13px;border:0;border-radius:10px;background:#b51d3d;color:white;font-weight:bold;font-size:14px}
-.card{margin-top:12px;padding:12px}.card h3{margin:0 0 10px;color:#f1c56b}.message{text-align:center;color:#f0aebd;padding:10px}
-</style>
-</head>
-<body>
-<div class="app">
+body{margin:0;background:#21030d;color:#fff;font-family:Arial,sans-serif;padding:14px}
+h1{text-align:center;color:#ffd45c}.top,.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{background:#330713;border:1px solid #71152d;border-radius:14px;padding:14px;margin:10px 0;text-align:center}
+.value{font-size:22px;font-weight:bold;margin-top:5px}.label{color:#f5c65c;font-weight:bold;font-size:12px}
+.ball{font-size:50px;font-weight:bold;color:#ffd45c}.matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell,.head{padding:12px 2px;border-radius:8px;background:#40101d;text-align:center;font-weight:bold}.head{background:#bd183c}.called{background:#d21f45!important;box-shadow:0 0 0 2px #ffd45c inset}
+.controls{grid-template-columns:1fr 1fr}.controls button{padding:16px;border:0;border-radius:12px;background:#c51d42;color:white;font-weight:bold;font-size:16px}
+.notice{color:#eeb8c5;font-size:14px}
+</style></head><body>
+<h1>BEHERAWI BINGO</h1>
 <div class="top">
-<div class="box"><div class="title">BEHERAWI BINGO</div><div class="value">#17446</div></div>
-<div class="box"><div class="title">CALLED</div><div class="value" id="calledCount">0/75</div></div>
-<div class="box"><div class="title">PRIZE POOL</div><div class="value">2,312</div></div>
+<div class="card"><div class="label">GAME</div><div class="value">#17446</div></div>
+<div class="card"><div class="label">CALLED</div><div class="value" id="count">0/75</div></div>
+<div class="card"><div class="label">PRIZE POOL</div><div class="value">2,312</div></div>
 </div>
-<div class="draw"><div class="draw-number" id="currentNumber">—</div><div class="draw-label">DRAWN BALL</div><div class="called" id="calledBalls"></div></div>
-<div class="board">
-<div class="headers"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div>
-<div class="grid" id="grid"></div>
-<div class="controls"><button onclick="drawNumber()">DRAW NUMBER</button><button onclick="resetGame()">RESET</button></div>
-</div>
-<div class="card"><h3>YOUR BINGO CARD</h3><div class="message">Demo mode — virtual balance only.</div></div>
-</div>
+<div class="card"><div>DRAWN BALL</div><div class="ball" id="last">—</div></div>
+<div class="card"><div class="matrix" id="matrix"></div>
+<div class="controls"><button id="draw">DRAW NUMBER</button><button id="reset">RESET</button></div></div>
+<div class="card notice">Demo mode — virtual balance only.<br>Real-money deposits and withdrawals are not enabled.</div>
 <script>
-const grid=document.getElementById("grid"),currentNumber=document.getElementById("currentNumber"),calledCount=document.getElementById("calledCount"),calledBalls=document.getElementById("calledBalls");
-let called=[];
-for(let row=1;row<=15;row++){[row,row+15,row+30,row+45,row+60].forEach(number=>{const c=document.createElement("div");c.className="number";c.textContent=number;c.id="n"+number;grid.appendChild(c)})}
-function drawNumber(){if(called.length>=75)return alert("All 75 numbers have been called.");let n;do{n=Math.floor(Math.random()*75)+1}while(called.includes(n));called.push(n);currentNumber.textContent=n;document.getElementById("n"+n).classList.add("called");calledCount.textContent=called.length+"/75";const s=document.createElement("span");s.textContent=n;calledBalls.prepend(s)}
-function resetGame(){called=[];currentNumber.textContent="—";calledCount.textContent="0/75";calledBalls.innerHTML="";document.querySelectorAll(".number").forEach(c=>c.classList.remove("called"))}
-</script>
-</body>
-</html># Telegram Bingo
-
-Demo Telegram Mini App front-end.
-
-This version uses virtual/demo values only. Real-money deposits, withdrawals, payment processing, player balances, and game results require a secure backend and applicable licensing/compliance before production use.
+const m=document.getElementById('matrix'),count=document.getElementById('count'),last=document.getElementById('last');let used=new Set();
+function letter(n){return n<=15?'B':n<=30?'I':n<=45?'N':n<=60?'G':'O'}
+function render(){m.innerHTML='';['B','I','N','G','O'].forEach(x=>{let e=document.createElement('div');e.className='head';e.textContent=x;m.appendChild(e)});for(let r=1;r<=15;r++)for(let c=0;c<5;c++){let n=r+c*15,e=document.createElement('div');e.className='cell'+(used.has(n)?' called':'');e.textContent=n;m.appendChild(e)}count.textContent=used.size+'/75'}
+draw.onclick=()=>{if(used.size==75)return;let a=[];for(let i=1;i<=75;i++)if(!used.has(i))a.push(i);let n=a[Math.floor(Math.random()*a.length)];used.add(n);last.textContent=letter(n)+' '+n;render()};
+reset.onclick=()=>{used.clear();last.textContent='—';render()};render();
+</script></body></html>
 README.md
